@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="منصة وسيط الصين - احسب العمولة والشحن بسرعة ووضوح. وسيط شراء موثوق من Taobao و 1688 و Alibaba" />
+  <title>منصّة وسيط الصين | احتساب العمولة بسرعة ووضوح</title>
+
+  <!-- خط عربي (اختياري) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google tag (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNMLRWKM6B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XNMLRWKM6B', { transport_type: 'beacon', send_page_view: true });
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-wrap">
+      <div class="logo">
+        <div class="logo-badge"></div>
+        <span>Waseet China</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#why-us">لماذا نحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="inner">
+        <h1>وسيط شراء من الصين—شفافية في العمولة وتنفيذ سريع</h1>
+        <p>احسب عمولتك فورًا وأرسل طلبك عبر واتساب. ندعم Taobao، 1688، وAlibaba بأعلى مستوى من الشفافية والسرعة.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://wa.me/966557978956?text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+          <a class="btn btn-outline" href="#calculator">احسب التكلفة</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Calculator -->
+  <section id="calculator" class="calculator-section">
+    <div class="container">
+      <h2>حاسبة العمولة + الشحن</h2>
+      <p class="section-lead">العمولة 10% (حد أدنى 300 ريال). الشحن يُحسب تلقائيًا حسب الوزن أو الوزن الحجمي ويُعرض بالريال فقط.</p>
+
+      <div class="calculator-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="productName">اسم المنتج أو الرابط</label>
+            <input id="productName" type="text" class="form-input" placeholder="مثال: قاعدة قيادة MOZA أو رابط من Taobao" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="productPrice">سعر المنتج (ريال سعودي)</label>
+            <input id="productPrice" type="number" step="0.01" min="0" class="form-input" placeholder="0.00" inputmode="decimal" required />
+          </div>
+        </div>
+
+        <!-- Shipping (no rates shown to user) -->
+        <div class="ship-wrap">
+          <h4 class="ship-title">معلومات الشحن</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="actualWeight">الوزن الفعلي (كجم) *</label>
+              <input id="actualWeight" type="number" step="0.01" min="0" class="form-input" placeholder="مثال: 2.5" />
+              <small class="muted">سنستخدم الأعلى بين الفعلي والحجمي</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label">الوزن الحجمي؟ (اختياري)</label>
+              <label class="check-inline">
+                <input id="enableVolumetric" type="checkbox" />
+                <span>نعم، لدي أبعاد المنتج</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="dimensionsSection" class="dims" aria-live="polite">
+            <div class="dims-grid">
+              <div class="form-group">
+                <label class="form-label" for="length">الطول (سم)</label>
+                <input id="length" type="number" step="0.1" min="0" class="form-input" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="width">العرض (سم)</label>
+                <input id="width" type="number" step="0.1" min="0" class="form-input" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="height">الارتفاع (سم)</label>
+                <input id="height" type="number" step="0.1" min="0" class="form-input" placeholder="0" />
+              </div>
+            </div>
+            <small class="muted">💡 الوزن الحجمي = (الطول × العرض × الارتفاع) ÷ 5000</small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="calculateBtn" class="btn" type="button">احسب التكلفة الإجمالية</button>
+          <button id="resetBtn" class="btn btn-outline" type="button">مسح البيانات</button>
+        </div>
+
+        <div id="resultCard" class="result-card" aria-live="polite">
+          <div class="result-grid">
+            <div class="result-item">
+              <h4>العمولة المطلوبة</h4>
+              <div id="commissionAmount" class="result-value"></div>
+              <div id="commissionNote" class="result-note"></div>
+            </div>
+            <div class="result-item">
+              <h4>تكلفة الشحن</h4>
+              <div id="shippingCost" class="result-value"></div>
+              <div id="shippingNote" class="result-note"></div>
+            </div>
+            <div class="result-item result-total">
+              <h4>المجموع الإجمالي</h4>
+              <div id="totalAmount" class="result-value big"></div>
+              <div class="result-note">المنتج + العمولة + الشحن</div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a id="whatsappLink" class="btn" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+            <small class="result-note">* الأسعار تقديرية وقد تختلف وفق شركة الشحن والتجميع.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets (شعارات محلية) -->
+  <section class="markets">
+    <div class="container">
+      <div class="markets-grid">
+        <a class="market" href="https://world.taobao.com/" target="_blank" rel="noopener">
+          <img src="assets/logos/taobao.svg" alt="Taobao" loading="lazy" style="height:28px;object-fit:contain" />
+          <span>Taobao</span>
+        </a>
+        <a class="market" href="https://www.1688.com/" target="_blank" rel="noopener">
+          <img src="assets/logos/1688.svg" alt="1688" loading="lazy" style="height:28px;object-fit:contain" />
+          <span>1688</span>
+        </a>
+        <a class="market" href="https://www.alibaba.com/" target="_blank" rel="noopener">
+          <img src="assets/logos/alibaba.svg" alt="Alibaba" loading="lazy" style="height:28px;object-fit:contain" />
+          <span>Alibaba</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>من نحن</h2>
+      <p class="section-lead">منصّة وسيط شراء من الصين تساعدك على احتساب عمولة الخدمة بشكل شفاف وسريع، مع متابعة الطلب خطوة بخطوة حتى الوصول للمستلم.</p>
+      <div class="grid">
+        <div class="card"><h3>شفافية مطلقة في التكاليف</h3><p>عمولة واضحة بدون مفاجآت مع تنبيه مسبق لأي رسوم إضافية.</p></div>
+        <div class="card"><h3>سرعة في التنفيذ والاستجابة</h3><p>معالجة سريعة وتحديثات فورية لحالة الطلب.</p></div>
+        <div class="card"><h3>دعم مخصص عبر واتساب</h3><p>فريق يتحدث العربية والإنجليزية والصينية لمتابعة طلبك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>خدماتنا المتميزة</h2>
+      <p class="section-lead">خدمات شاملة للشراء من الصين بأعلى مستوى من الجودة والاحترافية</p>
+      <div class="grid">
+        <div class="card"><h3>شراء من Taobao و 1688</h3><p>نبحث عن أفضل البائعين والأسعار وندير الشراء والدفع والتجميع.</p></div>
+        <div class="card"><h3>تجميع وتغليف احترافي</h3><p>حماية ممتازة وتقليل لتكلفة الشحن قدر الإمكان.</p></div>
+        <div class="card"><h3>متابعة شاملة للشحن</h3><p>تفاصيل الوزن وخيارات الشحن ورقم التتبع حتى الوصول.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section id="why-us" class="why">
+    <div class="container">
+      <h2>لماذا تختار منصتنا</h2>
+      <p class="section-lead">نتميز بالوضوح والسرعة والخبرة العملية في التعامل مع الأسواق الصينية</p>
+      <div class="grid">
+        <div class="card"><h3>وضوح كامل وشفافية</h3><p>إجمالي واضح: المنتج + العمولة + الشحن (إن رغبت).</p></div>
+        <div class="card"><h3>خبرة عملية واسعة</h3><p>شبكة علاقات مع المتاجر ووكلاء الشحن للحصول على أفضل العروض.</p></div>
+        <div class="card"><h3>استجابة فورية</h3><p>رد سريع عبر واتساب مع قوالب جاهزة لإرسال الروابط والعناوين.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2>الأسئلة الشائعة</h2>
+      <p class="section-lead">أهم الأسئلة حول الشراء من الصين عبر منصّتنا</p>
+
+      <div class="faq-list">
+        <!-- Q1 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q1">
+            كيف تتم عملية الشراء خطوة بخطوة؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            نراجع رابط المنتج، نؤكد السعر/الخيارات مع البائع، نحسب العمولة والشحن التقديري،
+            ثم نرسل لك إجمالي المبلغ للدفع. بعد الدفع نشتري ونجمع ونشحن ونزوّدك بالتتبع.
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q2">
+            كم نسبة العمولة وهل يوجد حد أدنى؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            العمولة 10% من سعر المنتج وبحد أدنى 300 ريال. الحاسبة تعرض لك العمولة تلقائيًا.
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q3">
+            كيف تُحسب تكلفة الشحن؟ وهل أحتاج معرفة السعر لكل كيلو؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            تدخل الوزن الفعلي (والأبعاد اختياريًا). نستخدم الأكبر بين الوزن الفعلي والحجمي،
+            ونعرض لك قيمة الشحن بالريال فقط. 
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q4">
+            ما مدة التوصيل المتوقعة؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            عادةً 7–12 يوم حسب توفّر المنتج وطريقة الشحن والتجميع والجمارك.
+            سنرسل وقتًا تقديريًا أدق عند تأكيد الطلب.
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q5">
+            ماذا عن الجمارك والضرائب؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            نعم، الشحن إلى داخل السعودية يشمل الجمارك وضريبة القيمة المضافة ضمن التكلفة المعروضة.
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q6">
+            ما طرق الدفع المتاحة وهل يوجد تقسيط؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            التحويل البنكي وخيارات إلكترونية شائعة. التقسيط غير متاح حاليًا، وقد نضيفه مستقبلًا.
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q7">
+            هل يمكن إلغاء الطلب أو استرجاع المبلغ؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            قبل الشراء من البائع: يمكن الإلغاء مجانًا. بعد الشراء: نتبع سياسة البائع ورسوم الإرجاع إن وجدت.
+            سنوضح لك الخيارات والتكلفة قبل أي إجراء.
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" id="faq-q8">
+            كيف أتتبع شحنتي؟
+            <span class="faq-icon" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a" hidden>
+            نرسل لك رقم تتبع ورابط المتابعة فور شحن الطرد من مستودعنا.
+            كما نوفر تحديثات عبر واتساب عند الطلب.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "كيف تتم عملية الشراء خطوة بخطوة؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نراجع رابط المنتج، نؤكد السعر/الخيارات مع البائع، نحسب العمولة والشحن التقديري، ثم نرسل لك إجمالي المبلغ للدفع. بعد الدفع نشتري ونجمع ونشحن ونزوّدك بالتتبع." } },
+      { "@type": "Question", "name": "كم نسبة العمولة وهل يوجد حد أدنى؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "العمولة 10% من سعر المنتج وبحد أدنى 300 ريال. الحاسبة تعرض لك العمولة تلقائيًا." } },
+      { "@type": "Question", "name": "كيف تُحسب تكلفة الشحن؟ وهل أحتاج معرفة السعر لكل كيلو؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "تدخل الوزن الفعلي (والأبعاد اختياريًا). نستخدم الأكبر بين الوزن الفعلي والحجمي، ونعرض لك قيمة الشحن بالريال فقط. سعر الكيلو والمعدلات الداخلية لا تظهر للعميل." } },
+      { "@type": "Question", "name": "ما مدة التوصيل المتوقعة؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "عادةً 7–20 يومًا حسب توفّر المنتج وطريقة الشحن والتجميع والجمارك. نرسل وقتًا تقديريًا أدق عند تأكيد الطلب." } },
+      { "@type": "Question", "name": "ماذا عن الجمارك والضرائب؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "أي رسوم جمركية أو ضريبة قيمة مضافة تُحتسب وفق أنظمة بلد الوصول وتُسدّد عند التسليم إن لزم. سننبهك مسبقًا إن كان الصنف معرضًا لرسوم إضافية." } },
+      { "@type": "Question", "name": "ما طرق الدفع المتاحة وهل يوجد تقسيط؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "التحويل البنكي وخيارات إلكترونية شائعة. التقسيط غير متاح حاليًا، وقد نضيفه مستقبلًا." } },
+      { "@type": "Question", "name": "هل يمكن إلغاء الطلب أو استرجاع المبلغ؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "قبل الشراء من البائع: يمكن الإلغاء مجانًا. بعد الشراء: نتبع سياسة البائع ورسوم الإرجاع إن وجدت. سنوضح لك الخيارات والتكلفة قبل أي إجراء." } },
+      { "@type": "Question", "name": "كيف أتتبع شحنتي؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نرسل لك رقم تتبع ورابط المتابعة فور شحن الطرد من مستودعنا. كما نوفر تحديثات عبر واتساب عند الطلب." } }
+    ]
+  }
+  </script>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>تواصل معنا الآن</h2>
+      <p class="section-lead">تواصل عبر واتساب لرد فوري، أو املأ النموذج وسنعاود التواصل قريبًا</p>
+      <div class="contact-card">
+        <form class="contact-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">الاسم الكامل</label>
+              <input type="text" class="form-input" placeholder="اكتب اسمك الكامل" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم الجوال</label>
+              <input type="tel" class="form-input" placeholder="+966 5X XXX XXXX" />
+            </div>
+          </div>
+          <div class="form-group form-grid-full">
+            <label class="form-label">رسالتك أو تفاصيل الطلب</label>
+            <textarea class="form-input" placeholder="اكتب رابط المنتج أو اسمه مع أي ملاحظات إضافية"></textarea>
+            <small class="muted">جميع معلوماتك آمنة ولن نشاركها مع أي طرف ثالث</small>
+          </div>
+          <div class="form-actions">
+            <a class="btn" href="https://wa.me/966557978956?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86" target="_blank" rel="noopener">التواصل عبر واتساب</a>
+            <a class="btn btn-outline" href="mailto:orders@chinabroker.sa">مراسلة عبر البريد الإلكتروني</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <span>© 2025 Waseet China - جميع الحقوق محفوظة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a class="whatsapp-fab" href="https://wa.me/966557978956" aria-label="تواصل عبر واتساب">واتساب 💬</a>
+
+  <!-- ملفك الخارجي (إن وُجد) -->
+  <script src="script.js"></script>
+
+  <!-- سكربت داخلي لتفعيل الحاسبة والـ FAQ -->
+  <script>
+    /* === إعدادات قابلة للتعديل === */
+    const USD_PER_KG = 13.5;     // سعر الشحن بالدولار لكل كجم
+    const USD_TO_SAR = 3.81;     // تحويل الدولار للريال
+    const VOL_FACTOR = 5000;     // الوزن الحجمي = (L*W*H)/5000
+    const COMMISSION_PCT = 0.10;
+    const COMMISSION_MIN_SAR = 300;
+    const WHATSAPP_NUMBER_FOR_ORDER = "966557978956";
+
+    /* === مساعدين === */
+    const $ = (s, r=document)=>r.querySelector(s);
+    const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
+    const num = (v)=> {
+      const n = parseFloat(String(v||"").replace(/,/g,"").trim());
+      return Number.isFinite(n) ? n : 0;
+    };
+    const fmt = (n)=> Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+
+    /* === الحاسبة === */
+    (function initCalculator(){
+      const productName   = $("#productName");
+      const productPrice  = $("#productPrice");
+      const actualWeight  = $("#actualWeight");
+      const enableVol     = $("#enableVolumetric");
+      const dimsSection   = $("#dimensionsSection");
+      const lengthI       = $("#length");
+      const widthI        = $("#width");
+      const heightI       = $("#height");
+
+      const calculateBtn  = $("#calculateBtn");
+      const resetBtn      = $("#resetBtn");
+
+      const resultCard    = $("#resultCard");
+      const commissionAmount = $("#commissionAmount");
+      const commissionNote   = $("#commissionNote");
+      const shippingCost     = $("#shippingCost");
+      const shippingNote     = $("#shippingNote");
+      const totalAmount      = $("#totalAmount");
+      const whatsappLink     = $("#whatsappLink");
+
+      // إظهار/إخفاء إدخال الأبعاد
+      enableVol?.addEventListener("change", ()=>{
+        if(!dimsSection) return;
+        dimsSection.classList.toggle("show", enableVol.checked);
+      });
+
+      calculateBtn?.addEventListener("click", ()=>{
+        const name  = String(productName?.value||"").trim();
+        const price = Math.max(0, num(productPrice?.value));
+        const aw    = Math.max(0, num(actualWeight?.value));
+        if(!name){ productName?.focus(); return; }
+        if(!(price>0)){ productPrice?.focus(); return; }
+
+        // عمولة
+        const pctFee = price * COMMISSION_PCT;
+        const fee = Math.max(pctFee, COMMISSION_MIN_SAR);
+
+        // وزن حجمي اختياري
+        let vol = 0;
+        if(enableVol?.checked){
+          const L = Math.max(0, num(lengthI?.value));
+          const W = Math.max(0, num(widthI?.value));
+          const H = Math.max(0, num(heightI?.value));
+          vol = (L*W*H)/VOL_FACTOR;
+        }
+
+        // الوزن القابل للفوترة
+        const billable = Math.max(aw, vol||0);
+
+        // الشحن
+        const sarPerKg = USD_PER_KG * USD_TO_SAR;
+        const shipping = billable * sarPerKg;
+
+        // الإجمالي
+        const total = price + fee + (shipping||0);
+
+        // عرض النتائج
+        commissionAmount.textContent = fmt(fee) + " SAR";
+        commissionNote.textContent   = (fee === COMMISSION_MIN_SAR)
+          ? "تطبيق الحد الأدنى (300 SAR)"
+          : "10% من السعر (" + fmt(pctFee) + " SAR)";
+
+        if(billable>0){
+          shippingCost.textContent = fmt(shipping) + " SAR";
+          shippingNote.textContent = (vol>aw)
+            ? "احتُسب حسب الوزن الحجمي ("+fmt(vol)+" كجم) — يشمل الجمارك والضريبة "
+            : "احتُسب حسب الوزن الفعلي ("+fmt(aw)+" كجم) — يشمل الجمارك والضريبة ";
+        } else {
+          shippingCost.textContent = "—";
+          shippingNote.textContent = "لم يتم إدخال وزن، يمكن حسابه لاحقًا — يشمل الجمارك والضريبة .";
+        }
+
+        totalAmount.textContent = fmt(total) + " SAR";
+        resultCard.classList.add("show");
+
+        // تجهيز رسالة واتساب
+        const lines = [
+          "طلب وسيط من الصين",
+          "اسم/رابط المنتج: " + name,
+          "سعر المنتج: " + fmt(price) + " SAR",
+          "العمولة: " + fmt(fee) + " SAR",
+          "الشحن: " + (billable>0 ? fmt(shipping)+" SAR (يشمل الجمارك والضريبة)" : "لم يُحتسب"),
+          "الإجمالي: " + fmt(total) + " SAR",
+          "",
+          "تفاصيل الشحن:",
+          "- وزن فعلي: " + (aw ? fmt(aw) : "—") + " كجم",
+          "- وزن حجمي: " + (vol ? fmt(vol) : "—") + " كجم"
+        ];
+        const msg = encodeURIComponent(lines.join("\n"));
+        whatsappLink.href = "https://wa.me/" + WHATSAPP_NUMBER_FOR_ORDER + "?text=" + msg;
+
+        // GA4: حدث إكمال الحاسبة
+        try {
+          gtag('event', 'calc_done', { value: price||0, currency:'SAR', weight_kg: aw||0 });
+        } catch(e){}
+      });
+
+      resetBtn?.addEventListener("click", ()=>{
+        [productName, productPrice, actualWeight, lengthI, widthI, heightI].forEach(i=>{ if(i) i.value=""; });
+        if(enableVol) enableVol.checked = false;
+        if(dimsSection) dimsSection.classList.remove("show");
+        if(resultCard) resultCard.classList.remove("show");
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+    })();
+
+    /* === FAQ Accordion === */
+    (function initFAQ(){
+      $$(".faq-item").forEach(item=>{
+        const q = $(".faq-q", item);
+        const a = $(".faq-a", item);
+        if(!q || !a) return;
+        q.addEventListener("click", ()=>{
+          const expanded = q.getAttribute("aria-expanded")==="true";
+          q.setAttribute("aria-expanded", String(!expanded));
+          a.hidden = expanded;
+        });
+      });
+    })();
+
+    /* === GA4: تتبّع ضغطات الواتساب === */
+    (function trackWhatsApp(){
+      const bind = (a)=>{
+        a.addEventListener('click', ()=>{
+          try{ gtag('event','whatsapp_click',{link:a.href}); }catch(e){}
+        });
+      };
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(bind);
+      // لو تغيّر الرابط لاحقًا (زر الحاسبة)، نعيد الربط عند كل تغيّر:
+      const waBtn = document.getElementById('whatsappLink');
+      if(waBtn) bind(waBtn);
+    })();
+  </script>
+</body>
+</html>

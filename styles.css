@@ -1,0 +1,123 @@
+:root{
+  --bg:#ffffff; --text:#0e0e0f; --muted:#6b7280; --brand:#0ea5e9; --brand-2:#111827;
+  --accent:#f59e0b; --surface:#f8fafc; --card:#ffffff; --success:#10b981; --warning:#f59e0b;
+  --radius:16px; --shadow:0 8px 24px rgba(0,0,0,.06); --shadow-lg:0 16px 32px rgba(0,0,0,.12);
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+a{color:var(--brand);text-decoration:none;transition:var(--transition)}
+a:hover{opacity:.8}
+.container{width:min(1200px,95%);margin-inline:auto}
+.muted{color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:2px solid transparent;background:var(--brand);color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-outline{background:#fff;color:var(--brand);border-color:var(--brand)}
+.btn-outline:hover{background:var(--brand);color:#fff}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:100;backdrop-filter:saturate(180%) blur(20px);background:rgba(255,255,255,.9);border-bottom:1px solid #e5e7eb}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--brand-2);font-size:18px}
+.logo-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand) 0%, #0284c7 100%);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--text);font-weight:600;padding:8px 0;position:relative}
+.nav-links a:not(.btn)::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--brand);transition:width .3s ease}
+.nav-links a:not(.btn):hover::after{width:100%}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0b1220 0%,#1e293b 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:60%;height:100%;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');opacity:.3}
+.hero .inner{position:relative;padding:80px 0;max-width:800px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:0 0 24px 0;font-weight:800;background:linear-gradient(135deg,#fff 0%,#e2e8f0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:#cbd5e1;margin:0 0 32px 0;font-size:clamp(16px,2.5vw,20px);max-width:600px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+
+/* Calculator */
+.calculator-section{padding:80px 0;background:var(--surface)}
+.calculator-card{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-lg);border:1px solid #e5e7eb}
+.form-group{display:grid;gap:8px}
+.form-row{display:grid;gap:20px;grid-template-columns:1fr 300px}
+.form-label{font-weight:700;color:var(--brand-2);font-size:14px}
+.form-input{width:100%;padding:16px;border:2px solid #e5e7eb;border-radius:12px;font-family:inherit;font-size:16px;transition:var(--transition)}
+.form-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+.ship-wrap{margin-top:24px;padding-top:24px;border-top:2px solid #e5e7eb}
+.ship-title{margin:0 0 16px 0;color:var(--brand-2);font-weight:700}
+.check-inline{display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer}
+.dims{display:none;margin-top:16px;padding:16px;background:#f8fafc;border-radius:12px;border:1px dashed #cbd5e1}
+.dims-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
+
+.result-card{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border:2px dashed var(--brand);border-radius:var(--radius);padding:24px;margin-top:24px;display:none;animation:slideIn .3s ease-out}
+.result-grid{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin-bottom:20px}
+.result-item h4{margin:0 0 8px 0;font-weight:700;color:var(--brand-2);font-size:14px}
+.result-value{font-size:24px;font-weight:800;color:var(--brand);margin-bottom:4px}
+.result-note{color:var(--muted);font-size:12px}
+.result-total{grid-column:1 / -1;border-top:2px solid var(--brand);padding-top:16px;margin-top:16px}
+.result-value.big{font-size:28px;color:var(--success)}
+
+/* Markets */
+.markets{background:#fff;border-bottom:1px solid #e5e7eb;padding:32px 0}
+.markets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.market{background:#fff;border:2px solid #f1f5f9;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px;transition:var(--transition);text-decoration:none;color:var(--text)}
+.market:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--brand)}
+.market img{height:28px;object-fit:contain}
+.market span{font-weight:700;font-size:16px}
+
+/* Sections */
+section{padding:80px 0}
+section h2{margin:0 0 16px 0;font-size:clamp(28px,4vw,40px);color:var(--brand-2);font-weight:800;text-align:center}
+.section-lead{color:var(--muted);font-size:18px;text-align:center;max-width:600px;margin:0 auto 48px auto}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);padding:32px;transition:var(--transition);box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card h3{margin:0 0 16px 0;font-size:20px;color:var(--brand-2);font-weight:700}
+.card p{margin:0;color:var(--muted);line-height:1.7}
+
+/* FAQ */
+.faq .faq-list{display:grid;gap:14px}
+.faq-item{background:#fff;border:1.5px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%; text-align:inherit; background:#fff; border:0; cursor:pointer;
+  padding:16px 18px; border-radius:16px; font-weight:800; color:var(--brand-2);
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.faq-q:focus{outline:none; box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+.faq-icon{transition:transform .2s ease}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-a{padding:0 18px 16px 18px; color:var(--muted); line-height:1.9}
+
+/* Contact & Footer */
+.contact{background:var(--surface)}
+.contact-card{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow-lg);max-width:800px;margin:0 auto}
+.contact-form{display:grid;gap:24px}
+.form-grid{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.form-grid-full{grid-column:1 / -1}
+textarea.form-input{resize:vertical;min-height:120px}
+
+footer{background:var(--brand-2);color:#9ca3af;padding:40px 0}
+.footer-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* WhatsApp FAB */
+.whatsapp-fab{position:fixed;bottom:24px;right:24px;z-index:1000;background:#25d366;color:#fff;border:none;border-radius:50px;padding:16px 20px;font-weight:700;box-shadow:var(--shadow-lg);transition:var(--transition);text-decoration:none}
+.whatsapp-fab:hover{transform:scale(1.05);box-shadow:0 20px 40px rgba(37,211,102,.3)}
+
+/* Animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Mobile */
+@media (max-width:768px){
+  .nav-links{display:none}
+  .form-row{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .footer-content{flex-direction:column;text-align:center}
+  .hero .inner{padding:60px 0}
+  section{padding:60px 0}
+  .whatsapp-fab{bottom:16px;right:16px}
+}
